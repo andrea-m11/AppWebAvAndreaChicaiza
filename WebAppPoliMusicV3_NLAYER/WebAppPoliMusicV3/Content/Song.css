@@ -1,0 +1,583 @@
+﻿/* ==========================================================================
+   PoliMusic - Song.aspx
+   Hoja de estilos exclusiva de la pantalla de canciones (tema azul / negro).
+   Se enlaza únicamente desde Song.aspx, por eso puede ajustar html, body y
+   la barra de navegación sin afectar al resto del sitio.
+   ========================================================================== */
+
+:root {
+    --pm-bg: #05070f;
+    --pm-panel: rgba(255, 255, 255, .035);
+    --pm-line: rgba(125, 170, 255, .13);
+    --pm-text: #e9f1ff;
+    --pm-muted: #8ea3c2;
+    --pm-accent: #3b82f6;
+    --pm-accent-hi: #7fb0ff;
+    --pm-radius: 18px;
+}
+
+html {
+    background: var(--pm-bg);
+}
+
+body {
+    color-scheme: dark;
+    min-height: 100vh;
+    color: var(--pm-text);
+    font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    background:
+        radial-gradient(1200px 700px at 8% -12%, rgba(37, 99, 235, .30), transparent 58%),
+        radial-gradient(900px 520px at 96% -6%, rgba(56, 189, 248, .14), transparent 60%),
+        radial-gradient(700px 420px at 50% 108%, rgba(37, 99, 235, .12), transparent 62%),
+        linear-gradient(180deg, #05070f 0%, #060a15 42%, #04060d 100%);
+    background-attachment: fixed;
+}
+
+/* Barra de navegación y pie adaptados al tema oscuro */
+.navbar {
+    background: rgba(4, 7, 14, .78) !important;
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--pm-line);
+}
+
+.navbar .navbar-brand {
+    color: #eaf1ff !important;
+    font-weight: 700;
+    letter-spacing: .2px;
+}
+
+.navbar .nav-link {
+    color: var(--pm-muted) !important;
+    font-size: .92rem;
+    border-radius: 999px;
+    padding: .35rem .85rem !important;
+    transition: color .2s ease, background .2s ease;
+}
+
+.navbar .nav-link:hover {
+    color: #ffffff !important;
+    background: rgba(59, 130, 246, .16);
+}
+
+.body-content hr {
+    border-color: var(--pm-line);
+    opacity: 1;
+    margin: 2.5rem 0 1.25rem;
+}
+
+.body-content footer p {
+    color: #63748f;
+    font-size: .82rem;
+}
+
+/* ---------------------------- Encabezado ---------------------------- */
+.pm-hero {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-top: 1.75rem;
+    padding: 1.9rem 2rem;
+    overflow: hidden;
+    border: 1px solid var(--pm-line);
+    border-radius: var(--pm-radius);
+    background: linear-gradient(135deg, rgba(23, 42, 86, .78), rgba(8, 13, 26, .88) 55%, rgba(6, 10, 20, .92));
+    box-shadow: 0 24px 60px -30px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 255, 255, .05);
+}
+
+.pm-hero::before {
+    content: "";
+    position: absolute;
+    top: -60%;
+    right: -12%;
+    width: 520px;
+    height: 520px;
+    pointer-events: none;
+    background: radial-gradient(circle at center, rgba(59, 130, 246, .30), transparent 62%);
+}
+
+.pm-hero::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(180deg, #7fb0ff, #2563eb 60%, rgba(37, 99, 235, 0));
+}
+
+.pm-hero-main {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1.15rem;
+    min-width: 0;
+}
+
+.pm-avatar {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 64px;
+    height: 64px;
+    border-radius: 20px;
+    color: #ffffff;
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    background: linear-gradient(140deg, #3b82f6, #1d4ed8);
+    box-shadow: 0 12px 30px -10px rgba(59, 130, 246, .85), inset 0 1px 0 rgba(255, 255, 255, .35);
+}
+
+.pm-hero-text {
+    min-width: 0;
+}
+
+.pm-eyebrow {
+    display: block;
+    margin-bottom: .3rem;
+    color: #7fb0ff;
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+}
+
+.pm-title {
+    margin: 0;
+    color: #ffffff;
+    font-size: clamp(1.55rem, 3.2vw, 2.1rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -.02em;
+    word-break: break-word;
+}
+
+.pm-sub {
+    margin: .35rem 0 0;
+    color: var(--pm-muted);
+    font-size: .95rem;
+}
+
+.pm-logout {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    padding: .7rem 1.25rem;
+    border: 1px solid rgba(125, 170, 255, .28);
+    border-radius: 999px;
+    background: rgba(59, 130, 246, .10);
+    color: #cfe2ff !important;
+    font-size: .9rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+.pm-logout:hover {
+    transform: translateY(-1px);
+    border-color: rgba(125, 170, 255, .55);
+    background: rgba(59, 130, 246, .22);
+    box-shadow: 0 10px 30px -12px rgba(59, 130, 246, .9);
+}
+
+.pm-logout svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* ----------------------------- Métricas ----------------------------- */
+.pm-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1rem 0 1.75rem;
+}
+
+.pm-stat {
+    padding: 1rem 1.15rem;
+    border: 1px solid var(--pm-line);
+    border-radius: 14px;
+    background: var(--pm-panel);
+}
+
+.pm-stat-value {
+    display: block;
+    overflow: hidden;
+    color: #ffffff;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pm-stat-label {
+    display: block;
+    margin-top: .2rem;
+    color: #7e93b3;
+    font-size: .72rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+
+.pm-stat-live .pm-stat-value {
+    color: var(--pm-accent-hi);
+}
+
+/* ----------------------------- Listado ------------------------------ */
+.pm-panel {
+    overflow: hidden;
+    border: 1px solid var(--pm-line);
+    border-radius: var(--pm-radius);
+    background: rgba(255, 255, 255, .025);
+    box-shadow: 0 30px 70px -40px #000000;
+}
+
+.pm-panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .5rem 1rem;
+    padding: 1.15rem 1.5rem;
+    border-bottom: 1px solid var(--pm-line);
+    background: linear-gradient(180deg, rgba(59, 130, 246, .08), transparent);
+}
+
+.pm-panel-head h2 {
+    margin: 0;
+    color: #ffffff;
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+.pm-hint {
+    color: #7e93b3;
+    font-size: .78rem;
+}
+
+.pm-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1.35fr) 150px 340px;
+    align-items: center;
+    gap: 1rem;
+    padding: .85rem 1.5rem;
+    border-top: 1px solid rgba(125, 170, 255, .07);
+    transition: background .2s ease;
+}
+
+.pm-row:first-child {
+    border-top: 0;
+}
+
+.pm-row-head {
+    padding-top: .7rem;
+    padding-bottom: .7rem;
+    background: rgba(255, 255, 255, .02);
+    color: #6f84a4;
+    font-size: .68rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+}
+
+.pm-row:not(.pm-row-head):hover {
+    background: rgba(59, 130, 246, .07);
+}
+
+.pm-row.is-active {
+    background: linear-gradient(90deg, rgba(59, 130, 246, .17), rgba(59, 130, 246, .03));
+}
+
+.pm-row.is-active::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 3px;
+    background: linear-gradient(180deg, #7fb0ff, #2563eb);
+}
+
+.pm-index {
+    color: #6f84a4;
+    font-family: "Cascadia Mono", Consolas, monospace;
+    font-size: .82rem;
+}
+
+.pm-row.is-active .pm-index {
+    color: var(--pm-accent-hi);
+}
+
+.pm-song {
+    min-width: 0;
+}
+
+.pm-song-name {
+    display: block;
+    overflow: hidden;
+    color: #eaf1ff;
+    font-size: .98rem;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pm-row.is-active .pm-song-name {
+    color: #9ecbff;
+}
+
+.pm-song-path {
+    display: none;
+    overflow: hidden;
+    margin-top: .15rem;
+    color: #7d90ad;
+    font-family: "Cascadia Mono", Consolas, monospace;
+    font-size: .72rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pm-path {
+    overflow: hidden;
+    color: #7d90ad;
+    font-family: "Cascadia Mono", Consolas, monospace;
+    font-size: .76rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pm-plays {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    gap: .45rem;
+    padding: .28rem .6rem .28rem .5rem;
+    border: 1px solid rgba(125, 170, 255, .16);
+    border-radius: 999px;
+    background: rgba(59, 130, 246, .08);
+    color: #a9c4e8;
+    font-size: .8rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.pm-plays svg {
+    width: 13px;
+    height: 13px;
+    opacity: .75;
+}
+
+.pm-plays-value {
+    color: #cfe2ff;
+    font-weight: 600;
+}
+
+/* -------------------------- Reproductor ----------------------------- */
+.pm-player {
+    display: flex;
+    align-items: center;
+    gap: .85rem;
+}
+
+.pm-toggle {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    color: #ffffff;
+    cursor: pointer;
+    background: linear-gradient(145deg, #3b82f6, #1e40af);
+    box-shadow: 0 10px 24px -10px rgba(59, 130, 246, .95), inset 0 1px 0 rgba(255, 255, 255, .35);
+    transition: transform .18s ease, filter .18s ease, box-shadow .18s ease;
+}
+
+.pm-toggle:hover {
+    transform: scale(1.06);
+    filter: brightness(1.08);
+    box-shadow: 0 14px 30px -10px rgba(59, 130, 246, 1);
+}
+
+.pm-toggle:active {
+    transform: scale(.97);
+}
+
+.pm-toggle svg {
+    width: 17px;
+    height: 17px;
+}
+
+.pm-ico-pause {
+    display: none;
+}
+
+.pm-player.is-playing .pm-toggle {
+    background: linear-gradient(145deg, #60a5fa, #2563eb);
+}
+
+.pm-player.is-playing .pm-ico-play {
+    display: none;
+}
+
+.pm-player.is-playing .pm-ico-pause {
+    display: block;
+}
+
+.pm-bar {
+    position: relative;
+    flex: 1 1 auto;
+    height: 6px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgba(125, 170, 255, .22);
+    cursor: pointer;
+}
+
+.pm-fill {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #3b82f6, #7fb0ff);
+    box-shadow: 0 0 12px rgba(59, 130, 246, .7);
+}
+
+.pm-time {
+    color: #7d90ad;
+    font-family: "Cascadia Mono", Consolas, monospace;
+    font-size: .74rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.pm-time b {
+    color: #cfe2ff;
+    font-weight: 600;
+}
+
+.pm-mute {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #7d90ad;
+    cursor: pointer;
+    transition: color .2s ease, background .2s ease;
+}
+
+.pm-mute:hover {
+    color: #cfe2ff;
+    background: rgba(125, 170, 255, .12);
+}
+
+.pm-mute svg {
+    width: 15px;
+    height: 15px;
+}
+
+.pm-ico-muted {
+    display: none;
+}
+
+.pm-player.is-muted .pm-ico-sound {
+    display: none;
+}
+
+.pm-player.is-muted .pm-ico-muted {
+    display: block;
+}
+
+/* Canción cuyo archivo no está disponible en el servidor */
+.pm-player.is-unavailable .pm-toggle {
+    background: rgba(125, 170, 255, .18);
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+.pm-player.is-unavailable .pm-bar {
+    cursor: default;
+    opacity: .55;
+}
+
+.pm-player.is-unavailable .pm-time {
+    color: #64789a;
+}
+
+.pm-empty {
+    padding: 3rem 1.5rem;
+    color: var(--pm-muted);
+    text-align: center;
+}
+
+.pm-empty strong {
+    display: block;
+    margin-bottom: .35rem;
+    color: #eaf1ff;
+    font-size: 1rem;
+}
+
+/* ---------------------------- Adaptable ----------------------------- */
+@media (max-width: 991.98px) {
+    .pm-row {
+        grid-template-columns: 52px minmax(0, 1fr) 120px 280px;
+    }
+
+    .pm-path,
+    .pm-h-path {
+        display: none;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .pm-hero {
+        padding: 1.4rem;
+    }
+
+    .pm-avatar {
+        width: 52px;
+        height: 52px;
+        border-radius: 16px;
+        font-size: 1.3rem;
+    }
+
+    .pm-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .pm-row {
+        grid-template-columns: 44px minmax(0, 1fr);
+        row-gap: .7rem;
+        padding: 1rem 1.1rem;
+    }
+
+    .pm-row-head {
+        display: none;
+    }
+
+    .pm-song-path {
+        display: block;
+    }
+
+    .pm-plays {
+        grid-column: 2;
+    }
+
+    .pm-player {
+        grid-column: 1 / -1;
+    }
+}
